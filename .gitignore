@@ -1,0 +1,21 @@
+# Secrets / local config
+.env
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+
+# Runtime state / heavy artifacts (recreatable)
+logs/
+data/qdrant/
+data/qdrant_srv/
+data/rag_logs.db
+data/rag_logs.db-*
+data/processed/
+evals/results_*.json
+
+# Model caches
+.cache/
+*.onnx

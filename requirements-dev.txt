@@ -1,0 +1,10 @@
+# myRAG — evaluation / dev dependencies (NOT needed to run the app).
+# Install:  pip install -r requirements.txt -r requirements-dev.txt
+-r requirements.txt
+
+# Retrieval metrics: nDCG@k, MRR, hit-rate (no LLM, no GPU)
+ranx==0.3.21
+
+# Answer-quality metrics (RAGAS) via a local Ollama judge — heavy; run on the A4000
+ragas==0.4.3
+langchain-ollama==1.1.0

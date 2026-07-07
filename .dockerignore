@@ -1,0 +1,19 @@
+# Keep the build context small — code only; state/data come from volumes at run time.
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.git/
+.gitignore
+
+# Secrets & local env
+.env
+
+# Runtime state / heavy artifacts (mounted as volumes, not baked into the image)
+logs/
+data/
+!data/.gitkeep
+evals/results_*.json
+
+# Docs / scratch not needed in the image
+*.md
