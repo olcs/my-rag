@@ -14,42 +14,36 @@ services:
     volumes:
       - qdrant_storage:/qdrant/storage
 
-  # ── LLM server (holds the generation model) ─────────────────────────────────────
-  ollama:
-    image: ollama/ollama:latest
-    restart: unless-stopped
-    ports:
-      - "11434:11434"
-    volumes:
-      - ollama_models:/root/.ollama   # pulled models persist here
-    deploy:
-      resources:
-        reservations:
-          devices:
-            - driver: nvidia
-              count: all
-              capabilities: [gpu]
+  # ── LLM server ────────────────────────────────────────────────────────────────
+  # NOTE: this host already runs Ollama natively (systemd service, GPU-capable,
+  # models pre-pulled) on port 11434, bound to 127.0.0.1 only (default). Rather
+  # than edit the root-owned systemd unit to rebind it, `app` uses host
+  # networking below so it can reach 127.0.0.1:11434 directly. Re-add a
+  # containerized `ollama` service (bridge network) if this stack ever needs to
+  # run on a box without native Ollama.
 
-  # ── The RAG application (Streamlit UI + embedder + reranker) ─────────────────────
+  # ── The RAG application (FastAPI + Vue SPA + embedder + reranker) ────────────────
+  # Serves on :8000 (host network — see below). API at /api/*, Vue UI at /.
   app:
     build: .
     restart: unless-stopped
     depends_on:
       - qdrant
-      - ollama
-    ports:
-      - "8501:8501"
+    network_mode: host          # reach the host's native Ollama at 127.0.0.1:11434
     environment:
-      QDRANT_URL: http://qdrant:6333        # talk to the qdrant service, not localhost
-      OLLAMA_HOST: http://ollama:11434      # talk to the ollama service
+      QDRANT_URL: http://localhost:6333     # qdrant's ports are published to the host
+      OLLAMA_HOST: http://localhost:11434   # host's native ollama
       RERANK_DEVICE: cuda                   # A4000; set to cpu on an 8 GB machine
       RERANK_MAX_LEN: "512"
-      MYRAG_LLM: llama3.2:3b                # A4000: try llama3.1:8b
-      MYRAG_DATA_DIR: /app/data_src         # where source PDFs are mounted
+      MYRAG_LLM: llama3.1:8b                # A4000 (16GB): 8b fits comfortably alongside embedder+reranker
+      MYRAG_LLM_CTX: "16384"                # generous headroom over TOP_K*CHUNK_MAX_TOKENS (~5k); ~2.1GB KV cache
+      # Measured on this corpus (2026-07): out-of-scope junk reranks at 0.500-0.505 (sigmoid
+      # of a ~0 logit = "no idea"), the weakest legit question at 0.512. 0.508 cuts the junk
+      # the LLM would otherwise hallucinate over; re-measure if the corpus changes character.
+      MYRAG_MIN_RELEVANCE: "0.508"
       HF_HOME: /models
     volumes:
-      - ../data:/app/data_src:ro            # source PDFs (read-only) — host repo data/
-      - app_data:/app/data                  # processed chunks + SQLite rag_logs.db (persistent)
+      - ./data:/app/data                    # raw PDFs + processed chunks + tables.db + rag_logs.db (all live together, matches bare-metal layout)
       - app_logs:/app/logs                  # logs
       - hf_models:/models                   # bge-m3 / reranker download cache
     deploy:
@@ -62,7 +56,5 @@ services:
 
 volumes:
   qdrant_storage:     # vectors
-  ollama_models:      # llama3.2:3b (and any others you pull)
-  app_data:           # processed chunks + rag_logs.db  ← SQLite lives here
   app_logs:
   hf_models:          # embedder + reranker weights

@@ -144,8 +144,9 @@ class QdrantStore:
         return self.client.count(self.collection, count_filter=flt, exact=True).count > 0
 
     def distinct_docs(self) -> dict:
-        """{source: {product, doc_type, vendor}} for every indexed document — powers the
-        assistant's live knowledge of what corpus it can answer about."""
+        """{source: {product, doc_type, vendor, category}} for every indexed document —
+        powers the assistant's live knowledge of what corpus it can answer about, and the
+        UI's category-scoped document listing."""
         docs: dict = {}
         offset = None
         while True:
@@ -157,7 +158,7 @@ class QdrantStore:
                 src = pl.get("source")
                 if src and src not in docs:
                     docs[src] = {"product": pl.get("product"), "doc_type": pl.get("doc_type"),
-                                 "vendor": pl.get("vendor")}
+                                 "vendor": pl.get("vendor"), "category": pl.get("category")}
             if offset is None:
                 break
         return docs

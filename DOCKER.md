@@ -38,7 +38,7 @@ After the prerequisites above, from the `my_rag/` directory:
 ```
 
 This builds the images, starts all three services, pulls the LLM, and ingests + indexes
-your PDFs — idempotent, so it's safe to re-run. Then open **http://localhost:8501**.
+your PDFs — idempotent, so it's safe to re-run. Then open **http://localhost:8000**.
 
 The manual equivalent (what `bootstrap.sh` runs) is below.
 
@@ -62,7 +62,7 @@ docker compose exec app python scripts/ingest.py
 docker compose exec app python scripts/index.py
 ```
 
-Open the app at **http://localhost:8501**, and the Qdrant dashboard at
+Open the app at **http://localhost:8000**, and the Qdrant dashboard at
 **http://localhost:6333/dashboard**.
 
 > The embedder + reranker weights download on first use into the `hf_models` volume

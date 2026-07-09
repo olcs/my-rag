@@ -10,7 +10,7 @@ cd "$(dirname "$0")"
 
 MODEL="${MYRAG_LLM:-llama3.2:3b}"
 QDRANT_URL="http://localhost:6333"
-APP_URL="http://localhost:8501"
+APP_URL="http://localhost:8000"
 
 say() { printf "\n\033[1;36m==>\033[0m %s\n" "$*"; }
 

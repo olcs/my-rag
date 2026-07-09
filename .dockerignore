@@ -5,6 +5,8 @@ __pycache__/
 *.egg-info/
 .git/
 .gitignore
+frontend/node_modules/
+frontend/dist/
 
 # Secrets & local env
 .env

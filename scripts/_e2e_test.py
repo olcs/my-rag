@@ -40,7 +40,7 @@ check("security exclude (no confidential leak)",
 # --- ADD DOCUMENTS path (what the 'Add documents' tab calls) ---
 before = pipe.retriever.store.count()
 rec = pipe.add_document(
-    os.path.join(ROOT, "..", "data", "Vision_System_Hardware_Specification_rev (2).pdf"),
+    os.path.join(ROOT, "data", "Vision_System_Hardware_Specification_rev (2).pdf"),
     {"vendor": "e2e", "product": "vision", "doc_type": "spec",
      "department": "engineering", "sensitivity": "internal"},
     key="e2e_test_doc")

@@ -225,7 +225,7 @@ class RagPipeline:
         if "query" in record:
             log.info(f"Q: {record['query']!r} | {record['n_hits']} hits | "
                      f"{record['timing']['total_s']}s | sources={record['sources']}")
-            db.log_query(record)                 # → SQLite (analysis DB)
+            record["db_id"] = db.log_query(record)   # → SQLite (analysis DB); id → feedback later
         os.makedirs(os.path.dirname(QUERY_LOG), exist_ok=True)
         with open(QUERY_LOG, "a", encoding="utf-8") as f:  # → JSONL (raw backup)
             f.write(json.dumps(record, ensure_ascii=False) + "\n")

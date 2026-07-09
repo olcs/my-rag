@@ -17,7 +17,11 @@ qdrant-client==1.18.0
 # LLM client (talks to the Ollama service)
 ollama==0.6.2
 
-# UI + config
-streamlit==1.58.0
+# API (serves the Vue SPA build + JSON endpoints — replaces the old Streamlit UI)
+fastapi==0.121.0
+uvicorn[standard]==0.38.0
+python-multipart==0.0.20
+
+# config
 python-dotenv==1.2.2
 numpy==2.2.6
