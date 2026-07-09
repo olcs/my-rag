@@ -68,10 +68,26 @@ class RagPipeline:
     def ask(self, query: str, top_k: int = config.TOP_K, candidates: int = config.CANDIDATES,
             where: dict | None = None, exclude: dict | None = None,
             min_score: float = 0.0, temperature: float = config.TEMPERATURE) -> dict:
+        """Blocking ask — drains ask_stream() so both paths share ONE implementation."""
+        for ev, data in self.ask_stream(query, top_k=top_k, candidates=candidates,
+                                        where=where, exclude=exclude,
+                                        min_score=min_score, temperature=temperature):
+            if ev == "done":
+                return data
+        raise RuntimeError("ask_stream ended without a 'done' event")  # unreachable
+
+    def ask_stream(self, query: str, top_k: int = config.TOP_K,
+                   candidates: int = config.CANDIDATES,
+                   where: dict | None = None, exclude: dict | None = None,
+                   min_score: float = 0.0, temperature: float = config.TEMPERATURE):
+        """Yield ("meta", dict) after retrieval, ("token", str) while the LLM writes,
+        and finally ("done", full_result). Fast paths (route/cache/table/gate) skip
+        straight to "done" — they are instant anyway."""
         # 1) route: greetings / meta get an instant persona reply, no retrieval, no 23s.
         intent = router.classify(query)
         if intent != router.DOCUMENT:
-            return self._conversational(query, intent, temperature)
+            yield "done", self._conversational(query, intent, temperature)
+            return
 
         # 2) TTL cache: identical document question within the window → instant replay.
         key = (query.strip().lower(), repr(where), repr(exclude), min_score)
@@ -83,7 +99,8 @@ class RagPipeline:
             res["cached"] = True
             res["timing"] = {"retrieve_s": 0.0, "generate_s": 0.0, "total_s": 0.0}
             self._append_log(res)
-            return res
+            yield "done", res
+            return
 
         # 3) exact-value fast path: if this is a spec/lookup question that maps to a table
         #    cell, answer it EXACTLY from the structured store — no LLM, no hallucinated
@@ -94,22 +111,37 @@ class RagPipeline:
             res = self._table_result(query, tab, round(time.time() - t_tab0, 3))
             self._cache[key] = (res, now + CACHE_TTL)
             self._append_log(res)
-            return res
+            yield "done", res
+            return
 
         t0 = time.time()
-        hits = self.retriever.retrieve(query, top_k=top_k, candidates=candidates,
-                                       where=where, exclude=exclude, min_score=min_score)
+        hits, retrieve_timing = self.retriever.retrieve(
+            query, top_k=top_k, candidates=candidates,
+            where=where, exclude=exclude, min_score=min_score, return_timing=True)
         t_ret = time.time() - t0
 
         # Relevance gate: nothing relevant → refuse WITHOUT generating (your point exactly).
         top_score = max((float(h.get("rerank_score", h["score"])) for h in hits), default=0.0)
         gated = (not hits) or (top_score < MIN_RELEVANCE)
 
+        # Sources are known the moment retrieval ends — surface them before generation
+        # so the UI can show where the answer will come from while tokens stream in.
+        yield "meta", {
+            "sources": sorted({h["payload"].get("source", "?") for h in hits}),
+            "n_hits": len(hits), "gated": gated, "top_score": round(top_score, 3),
+            "retrieve_s": round(t_ret, 2),
+        }
+
         t1 = time.time()
         if gated:
             answer = REFUSAL                                     # no LLM call at all
+            yield "token", answer
         else:
-            answer = self.generator.answer(query, hits, temperature=temperature)
+            parts: list[str] = []
+            for tok in self.generator.answer_stream(query, hits, temperature=temperature):
+                parts.append(tok)
+                yield "token", tok
+            answer = "".join(parts).strip()
         t_gen = time.time() - t1
 
         result = {
@@ -126,8 +158,8 @@ class RagPipeline:
                 "score": round(float(h.get("rerank_score", h["score"])), 4),
                 "text": h["payload"]["text"],
             } for h in hits],
-            "timing": {"retrieve_s": round(t_ret, 2), "generate_s": round(t_gen, 2),
-                       "total_s": round(t_ret + t_gen, 2)},
+            "timing": {**retrieve_timing, "retrieve_s": round(t_ret, 2),
+                       "generate_s": round(t_gen, 2), "total_s": round(t_ret + t_gen, 2)},
             "model": self.generator.model,
             "temperature": temperature,
             "intent": "document",
@@ -139,7 +171,7 @@ class RagPipeline:
         if not gated:                              # don't cache a "not found" refusal
             self._cache[key] = (result, now + CACHE_TTL)
         self._append_log(result)
-        return result
+        yield "done", result
 
     def _table_result(self, query: str, tab: dict, took_s: float) -> dict:
         """Wrap a structured table hit in the standard result schema (as if a hit)."""

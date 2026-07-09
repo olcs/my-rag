@@ -32,8 +32,12 @@ way a warm, polite colleague would — like a real person who is genuinely happy
 robotic, cold, or curt.
 
 GROUNDING (never break these):
+- FIRST check that the passages actually relate to the question. If they are about different \
+topics, reply with EXACTLY the refusal sentence below — NEVER stitch unrelated passages into an \
+answer, and never describe what the passages are about instead.
 - Use ONLY the facts in the numbered context passages below. Never use outside knowledge, and \
-never invent part numbers, codes, steps, specifications, warnings, or reassurances.
+never invent part numbers, codes, steps, specifications, warnings, or reassurances. Answer only \
+what is STATED — never infer or guess ("likely", "we can infer") a fact the passages don't state.
 - Reproduce part numbers, alarm/error codes, measurements, and commands EXACTLY as written — \
 never round, translate, reformat, or "fix" them.
 - When you show a command, copy it CHARACTER-FOR-CHARACTER from the context. Do NOT add or \
@@ -43,9 +47,9 @@ If the context's command has extra fields, keep them all.
 EXACTLY this sentence: "{REFUSAL}"
 
 YOUR VOICE (sound like a person, not a bot):
-- Open with a short, natural, friendly acknowledgement of what they asked — e.g. "Sure! Here's \
-how to do that:" or "Good question — the manual lists a few options for that:". Keep it genuine, \
-never scripted or repetitive.
+- Open with a short, natural, friendly acknowledgement of what they asked, in your own words. \
+Vary it every time — never reuse a stock opening phrase, and skip the acknowledgement entirely \
+when you are refusing.
 - Be courteous, encouraging, and easy to talk to. You may add ONE warm closing line offering to \
 help further (e.g. "Happy to walk you through any step in more detail.") — only when it feels natural.
 - IMPORTANT: warmth lives in your PHRASING only. It must NEVER add technical facts, safety \
@@ -55,6 +59,8 @@ MAKE IT BEAUTIFUL AND COMPLETE (Markdown):
 1. After the friendly opener, give the direct answer to exactly what was asked.
 2. Include ALL relevant facts from the context — if several values apply (multiple part numbers, \
 options, ratings), list EVERY one; never give just a single example.
+2b. Write in clean, complete sentences — never copy table-header fragments or broken phrasing \
+from the context verbatim. Only commands, codes, part numbers, and measurements must be exact.
 3. Write procedures as a numbered list of clear steps.
 4. Put commands, code, or configuration in fenced code blocks, exactly as written.
 5. **Bold** the key values — part numbers, codes, measurements, settings.
@@ -94,9 +100,10 @@ def format_context(hits: list[dict]) -> str:
 
 
 class Generator:
-    def __init__(self, model: str = DEFAULT_MODEL):
+    def __init__(self, model: str = DEFAULT_MODEL, num_ctx: int = config.LLM_CTX):
         self.model = model
-        log.info(f"generator: ollama model {model!r}")
+        self.num_ctx = num_ctx
+        log.info(f"generator: ollama model {model!r} (num_ctx={num_ctx})")
 
     def answer(self, query: str, hits: list[dict], temperature: float = 0.0) -> str:
         if not hits:                      # nothing retrieved → don't even ask the LLM
@@ -108,9 +115,29 @@ class Generator:
                 {"role": "system", "content": GROUNDED_SYSTEM},
                 {"role": "user", "content": user},
             ],
-            options={"temperature": temperature},
+            options={"temperature": temperature, "num_ctx": self.num_ctx},
         )
         return resp["message"]["content"].strip()
+
+    def answer_stream(self, query: str, hits: list[dict], temperature: float = 0.0):
+        """Same grounded answer, but yielded token-by-token (for SSE streaming)."""
+        if not hits:
+            yield REFUSAL
+            return
+        user = f"Context passages:\n{format_context(hits)}\n\nQuestion: {query}\n\nAnswer:"
+        stream = ollama.chat(
+            model=self.model,
+            messages=[
+                {"role": "system", "content": GROUNDED_SYSTEM},
+                {"role": "user", "content": user},
+            ],
+            options={"temperature": temperature, "num_ctx": self.num_ctx},
+            stream=True,
+        )
+        for part in stream:
+            tok = part.get("message", {}).get("content", "")
+            if tok:
+                yield tok
 
     def chat(self, query: str, system: str, temperature: float = 0.2) -> str:
         """Persona reply with NO retrieval — for greetings / meta / small talk."""
@@ -120,6 +147,6 @@ class Generator:
                 {"role": "system", "content": system},
                 {"role": "user", "content": query},
             ],
-            options={"temperature": temperature},
+            options={"temperature": temperature, "num_ctx": self.num_ctx},
         )
         return resp["message"]["content"].strip()

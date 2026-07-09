@@ -12,6 +12,7 @@ Pipeline per query:
 The models load once and are reused across queries, so only the first call pays warmup.
 """
 from __future__ import annotations
+import time
 
 from myrag.obs import get_logger
 from myrag.core.embeddings import HybridEmbedder
@@ -36,20 +37,36 @@ class Retriever:
         where: dict | None = None,
         exclude: dict | None = None,
         min_score: float = 0.0,
-    ) -> list[dict]:
-        """Return up to top_k hits: {id, score, rerank_score?, payload{text, ...}}."""
+        return_timing: bool = False,
+    ) -> list[dict] | tuple[list[dict], dict]:
+        """Return up to top_k hits: {id, score, rerank_score?, payload{text, ...}}.
+
+        return_timing=True also returns a {embed_s, search_s, rerank_s} breakdown — used
+        by the API to surface per-step latency, without changing the return shape for
+        existing callers (scripts, eval harness) that don't ask for it."""
+        t0 = time.time()
         qv = self.emb.embed_query(query)
+        embed_s = time.time() - t0
+
+        t1 = time.time()
         qfilter = build_filter(where, exclude)
         hits = self.store.search(qv, limit=candidates, prefetch=candidates, query_filter=qfilter)
+        search_s = time.time() - t1
 
+        rerank_s = 0.0
         if not hits:
             log.info(f"no candidates for {query!r} (filter too strict?)")
-            return []
-
-        if self.reranker:
+            hits = []
+        elif self.reranker:
+            t2 = time.time()
             hits = self.reranker.rerank(query, hits, top_k=top_k)
             hits = [h for h in hits if h["rerank_score"] >= min_score]
+            rerank_s = time.time() - t2
         else:
             hits = hits[:top_k]
 
+        if return_timing:
+            timing = {"embed_s": round(embed_s, 3), "search_s": round(search_s, 3),
+                      "rerank_s": round(rerank_s, 3)}
+            return hits, timing
         return hits

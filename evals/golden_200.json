@@ -1,0 +1,1213 @@
+{
+ "note": "auto-built golden set: table cells (exact GT) + llama-authored chunk QA (verbatim-validated)",
+ "questions": [
+  {
+   "question": "What command can be used to determine the filesystem cluster size?",
+   "expected_source": "Disk_Cloning_Activity_Report_(Ubuntu).pdf",
+   "ground_truth": "sudo tune2fs -l /dev/nvme0n1pX | grep \"Block size\"",
+   "origin": "llm",
+   "chunk_id": "80924941-e989-56eb-bd5e-e402f12adb2a"
+  },
+  {
+   "question": "What Unit of sale does 910028627-XXX have?",
+   "expected_source": "15.1-SAMES MICROPHONE ( 6190 ) Rev01.PDF",
+   "ground_truth": "1",
+   "origin": "table",
+   "entity": "910028627-XXX",
+   "attribute": "Unit of sale"
+  },
+  {
+   "question": "Tell me the Item of the 910028627-XXX.",
+   "expected_source": "15.1-SAMES MICROPHONE ( 6190 ) Rev01.PDF",
+   "ground_truth": "7",
+   "origin": "table",
+   "entity": "910028627-XXX",
+   "attribute": "Item"
+  },
+  {
+   "question": "What color indicates a fault state on this ASU-1 screen?",
+   "expected_source": "i-Tips Manual.pdf",
+   "ground_truth": "Red",
+   "origin": "llm",
+   "chunk_id": "116b9245-5c93-5de1-96ad-17c917322301"
+  },
+  {
+   "question": "What is the number of electrical output impulses generated for a double signal pick-up?",
+   "expected_source": "vse_vhm_en_0517 (1).pdf",
+   "ground_truth": "2 or 4",
+   "origin": "llm",
+   "chunk_id": "836b167c-f33f-5087-8a30-ea369392a7ca"
+  },
+  {
+   "question": "How often should the low-voltage connection be replaced?",
+   "expected_source": "7-PPH-707-SB-DRT7037-uk-K.pdf",
+   "ground_truth": "Every 12 to 24 months",
+   "origin": "llm",
+   "chunk_id": "b27cb7a1-421f-54d6-8dd1-9c7e81c997e8"
+  },
+  {
+   "question": "Who must train personnel before they can use the microphone?",
+   "expected_source": "15.1-SAMES MICROPHONE ( 6190 ) Rev01.PDF",
+   "ground_truth": "Personnel trained by SAMES KREMLIN.",
+   "origin": "llm",
+   "chunk_id": "b7e739c5-16c6-5b08-bf0a-5ad552e21895"
+  },
+  {
+   "question": "What are the conditions that activate the fault signal output?",
+   "expected_source": "vse_vhm_en_0517 (1).pdf",
+   "ground_truth": "Low battery state, interruption of the optical fibre, incorrect connection, or weak optical signal.",
+   "origin": "llm",
+   "chunk_id": "db3916b5-4385-588f-a019-d911583d1d9f"
+  },
+  {
+   "question": "What is the Value of P22?",
+   "expected_source": "8-SAMES GNM 300 USB MODE ( 6449 ).pdf",
+   "ground_truth": "2",
+   "origin": "table",
+   "entity": "P22",
+   "attribute": "Value"
+  },
+  {
+   "question": "What type of switched output signal is generated when the power supply to the transistor has positive polarity?",
+   "expected_source": "vse_vhm_en_0517 (1).pdf",
+   "ground_truth": "A PNP-switched output signal.",
+   "origin": "llm",
+   "chunk_id": "5dfd7d1f-738f-529b-8859-e5cce171b4ef"
+  },
+  {
+   "question": "Viscosity > 10 mm 2 /s Viscosity 1-10 mm 2 /s for 250 bar?",
+   "expected_source": "vse_vhm_en_0517 (1).pdf",
+   "ground_truth": "3625 psi",
+   "origin": "table",
+   "entity": "250 bar",
+   "attribute": "Viscosity > 10 mm 2 /s Viscosity 1-10 mm 2 /s"
+  },
+  {
+   "question": "What is the Requirements of Effectiveness of the earthing measures?",
+   "expected_source": "7-PPH-707-SB-DRT7037-uk-K.pdf",
+   "ground_truth": "See 5.7 in standard EN50176",
+   "origin": "table",
+   "entity": "Effectiveness of the earthing measures",
+   "attribute": "Requirements"
+  },
+  {
+   "question": "Tell me the Item of the Rear support (see § 7.3.1 page 65).",
+   "expected_source": "7-PPH-707-SB-DRT7037-uk-K.pdf",
+   "ground_truth": "5",
+   "origin": "table",
+   "entity": "Rear support (see § 7.3.1 page 65)",
+   "attribute": "Item"
+  },
+  {
+   "question": "What is the P/N 851488 of Cable 2x 0.34 robotic?",
+   "expected_source": "15.1-SAMES MICROPHONE ( 6190 ) Rev01.PDF",
+   "ground_truth": "E2HAAB034",
+   "origin": "table",
+   "entity": "Cable 2x 0.34 robotic",
+   "attribute": "P/N 851488"
+  },
+  {
+   "question": "Hubs (sold seperately) Conduit size (') for SEQ40200CR?",
+   "expected_source": "cata.pdf",
+   "ground_truth": "ECHS075 ECHS100 ECHS125 ECHS150 ECHS200 ECHS250",
+   "origin": "table",
+   "entity": "SEQ40200CR",
+   "attribute": "Hubs (sold seperately) Conduit size (')"
+  },
+  {
+   "question": "What details are available for each L1 robot in the Load Pattern screen?",
+   "expected_source": "i-Tips Guide v3 .pdf",
+   "ground_truth": "The load pattern details for the L1 robot.",
+   "origin": "llm",
+   "chunk_id": "322a999f-a1dc-58dd-a675-8460f90118a7"
+  },
+  {
+   "question": "What type of components undergo regular degradation over time?",
+   "expected_source": "7-PPH-707-SB-DRT7037-uk-K.pdf",
+   "ground_truth": "O-rings",
+   "origin": "llm",
+   "chunk_id": "5a9cc209-0a2a-5622-96be-d66cb507d6cd"
+  },
+  {
+   "question": "What command should be used to generate migrations for the users app?",
+   "expected_source": "user-error-tei-support-backend.pdf",
+   "ground_truth": "bash docker-compose -f local.yml run --rm django python manage.py makemigrations users",
+   "origin": "llm",
+   "chunk_id": "3c3ecdce-8205-5931-b352-ffa412e61fd2"
+  },
+  {
+   "question": "What Maintenance level for spare part (*) does F6RLCS304 have?",
+   "expected_source": "15.1-SAMES MICROPHONE ( 6190 ) Rev01.PDF",
+   "ground_truth": "2",
+   "origin": "table",
+   "entity": "F6RLCS304",
+   "attribute": "Maintenance level for spare part (*)"
+  },
+  {
+   "question": "What Qty does Fiber optic set have?",
+   "expected_source": "7-PPH-707-SB-DRT7037-uk-K.pdf",
+   "ground_truth": "1",
+   "origin": "table",
+   "entity": "Fiber optic set",
+   "attribute": "Qty"
+  },
+  {
+   "question": "What color indicates a fault state?",
+   "expected_source": "i-Tips Manual.pdf",
+   "ground_truth": "Red",
+   "origin": "llm",
+   "chunk_id": "01ad4ccb-1798-55ca-9492-9144ce2a0c4b"
+  },
+  {
+   "question": "Qty 1 for Complete elbow assembly (see § 7.4 page 67)?",
+   "expected_source": "7-PPH-707-SB-DRT7037-uk-K.pdf",
+   "ground_truth": "1",
+   "origin": "table",
+   "entity": "Complete elbow assembly (see § 7.4 page 67)",
+   "attribute": "Qty 1"
+  },
+  {
+   "question": "What is the exact unique identifier of the initialized target database volume?",
+   "expected_source": "Production_Server_Setup_v2.pdf",
+   "ground_truth": "the block universe ID (UUID)",
+   "origin": "llm",
+   "chunk_id": "0baf8a24-b9a5-52a9-9666-e6d601286cb8"
+  },
+  {
+   "question": "Tell me the Value of the 4 nd Byte of IP address.",
+   "expected_source": "8-SAMES GNM 300 USB MODE ( 6449 ).pdf",
+   "ground_truth": "0",
+   "origin": "table",
+   "entity": "4 nd Byte of IP address",
+   "attribute": "Value"
+  },
+  {
+   "question": "What Dimensions - Inches (mm) D does SEQ24200CR have?",
+   "expected_source": "cata.pdf",
+   "ground_truth": "5 (127)",
+   "origin": "table",
+   "entity": "SEQ24200CR",
+   "attribute": "Dimensions - Inches (mm) D"
+  },
+  {
+   "question": "What is the severity level of an alarm on the Current Alarm screen?",
+   "expected_source": "i-Tips-New Features-V2.pdf",
+   "ground_truth": "Fault or Warning",
+   "origin": "llm",
+   "chunk_id": "35730021-2f30-583d-8a13-a973f9e5f4f1"
+  },
+  {
+   "question": "What Double pick-ups with fibre optic output VDB ... does -25 ... +60°C /-13 ... +140°F have?",
+   "expected_source": "vse_vhm_en_0517 (1).pdf",
+   "ground_truth": "-20 ... +50°C /-4 ... +122°F",
+   "origin": "table",
+   "entity": "-25 ... +60°C /-13 ... +140°F",
+   "attribute": "Double pick-ups with fibre optic output VDB ..."
+  },
+  {
+   "question": "Tell me the Maintenance level for spare part (*) 3 of the PG11 brass stuffing box nut.",
+   "expected_source": "15.1-SAMES MICROPHONE ( 6190 ) Rev01.PDF",
+   "ground_truth": "3",
+   "origin": "table",
+   "entity": "PG11 brass stuffing box nut",
+   "attribute": "Maintenance level for spare part (*) 3"
+  },
+  {
+   "question": "What Unit of sale does F6RLCS304 have?",
+   "expected_source": "15.1-SAMES MICROPHONE ( 6190 ) Rev01.PDF",
+   "ground_truth": "1",
+   "origin": "table",
+   "entity": "F6RLCS304",
+   "attribute": "Unit of sale"
+  },
+  {
+   "question": "What is required for effective utilization of i-tips?",
+   "expected_source": "i-Tips Guide v3 .pdf",
+   "ground_truth": "A basic understanding of painting application principles and industrial processes.",
+   "origin": "llm",
+   "chunk_id": "dfb63335-a8ff-5a4c-b537-e9e9d5a88460"
+  },
+  {
+   "question": "What buttons show the current status for a respective robot?",
+   "expected_source": "i-Tips Guide v3 .pdf",
+   "ground_truth": "L1, L2, L3 R1, R2, R3 Buttons",
+   "origin": "llm",
+   "chunk_id": "9e062b2a-be68-5ae2-ac80-104119c00e99"
+  },
+  {
+   "question": "Tell me the Value of the IP3.",
+   "expected_source": "8-SAMES GNM 300 USB MODE ( 6449 ).pdf",
+   "ground_truth": "20",
+   "origin": "table",
+   "entity": "IP3",
+   "attribute": "Value"
+  },
+  {
+   "question": "What Lug Data does EQL24125DCR have?",
+   "expected_source": "cata.pdf",
+   "ground_truth": "6-2/0",
+   "origin": "table",
+   "entity": "EQL24125DCR",
+   "attribute": "Lug Data"
+  },
+  {
+   "question": "What is the Item of X4FVSY066?",
+   "expected_source": "7-PPH-707-SB-DRT7037-uk-K.pdf",
+   "ground_truth": "2.26",
+   "origin": "table",
+   "entity": "X4FVSY066",
+   "attribute": "Item"
+  },
+  {
+   "question": "Manual Designation for NX100 Controller?",
+   "expected_source": "HW0483739_3.pdf",
+   "ground_truth": "NX100",
+   "origin": "table",
+   "entity": "NX100 Controller",
+   "attribute": "Manual Designation"
+  },
+  {
+   "question": "What is the command to spin up production services inside decoupled detached execution nodes?",
+   "expected_source": "Production_Server_Setup_v2.pdf",
+   "ground_truth": "sudo docker-compose -f production.yml up --build -d",
+   "origin": "llm",
+   "chunk_id": "801d33b1-a634-5699-80a7-471c2a4c000d"
+  },
+  {
+   "question": "What was the capacity of the internal NVMe SSD?",
+   "expected_source": "Disk_Cloning_Activity_Report_(Ubuntu).pdf",
+   "ground_truth": "512 GB",
+   "origin": "llm",
+   "chunk_id": "5592c80d-c312-53d0-8443-516e6d59d057"
+  },
+  {
+   "question": "EQL Loadcentres Number of Circuits for SEQ60200?",
+   "expected_source": "cata.pdf",
+   "ground_truth": "60/120",
+   "origin": "table",
+   "entity": "SEQ60200",
+   "attribute": "EQL Loadcentres Number of Circuits"
+  },
+  {
+   "question": "What Qty 1 does Cable 2x 0.34 robotic have?",
+   "expected_source": "15.1-SAMES MICROPHONE ( 6190 ) Rev01.PDF",
+   "ground_truth": "1",
+   "origin": "table",
+   "entity": "Cable 2x 0.34 robotic",
+   "attribute": "Qty 1"
+  },
+  {
+   "question": "What is the penalty for misusing a printer?",
+   "expected_source": "8-Policy for IT Strategy rev VII-TEIPL-IT.pdf",
+   "ground_truth": "Any staff found misusing the printers will be penalized.",
+   "origin": "llm",
+   "chunk_id": "b2855cea-77e2-53aa-8db6-216d4af1e035"
+  },
+  {
+   "question": "Dimensions - H 34 for EQ412100?",
+   "expected_source": "cata.pdf",
+   "ground_truth": "28 (711)",
+   "origin": "table",
+   "entity": "EQ412100",
+   "attribute": "Dimensions - H 34"
+  },
+  {
+   "question": "What Double pick-ups in standard design Deviations from Ex-design does Intrinsically safe MK 13-P-Ex 0/24 V DC/K15 have?",
+   "expected_source": "vse_vhm_en_0517 (1).pdf",
+   "ground_truth": "Intrinsically safe MK 13-P-Ex 0/24 V DC/K15",
+   "origin": "table",
+   "entity": "Intrinsically safe MK 13-P-Ex 0/24 V DC/K15",
+   "attribute": "Double pick-ups in standard design Deviations from Ex-design"
+  },
+  {
+   "question": "What Value does DP13 have?",
+   "expected_source": "8-SAMES GNM 300 USB MODE ( 6449 ).pdf",
+   "ground_truth": "10",
+   "origin": "table",
+   "entity": "DP13",
+   "attribute": "Value"
+  },
+  {
+   "question": "What methods should be used to delete electronic data securely?",
+   "expected_source": "8-Policy for IT Strategy rev VII-TEIPL-IT.pdf",
+   "ground_truth": "permanently deleted using secure methods",
+   "origin": "llm",
+   "chunk_id": "438a7fac-586b-50e3-bc50-e8c11e9e5208"
+  },
+  {
+   "question": "What packages are installed using apt?",
+   "expected_source": "Production_Server_Setup_v2.pdf",
+   "ground_truth": "postgresql and postgresql-contrib",
+   "origin": "llm",
+   "chunk_id": "20a58320-c83f-5e7e-b144-162c9b21db00"
+  },
+  {
+   "question": "What type of platform is mentioned in the i-Tips section?",
+   "expected_source": "i-Tips-New Features-V2.pdf",
+   "ground_truth": "Next-generation SCADA platform",
+   "origin": "llm",
+   "chunk_id": "9ade12a7-c19d-58d4-9ad9-3cea4a14704e"
+  },
+  {
+   "question": "What industries does VHM flow meter technology serve?",
+   "expected_source": "vse_vhm_en_0517 (1).pdf",
+   "ground_truth": "chemical, petrochemical, pharmaceutical and cosmetic industry",
+   "origin": "llm",
+   "chunk_id": "e8d530c0-f9ff-539e-969c-6de752172a76"
+  },
+  {
+   "question": "What information does the Current Alarm screen display?",
+   "expected_source": "i-Tips Guide v3 .pdf",
+   "ground_truth": "real-time information for active alarms in the system",
+   "origin": "llm",
+   "chunk_id": "f393d028-6fd5-5f8f-8a25-5e5c78867a86"
+  },
+  {
+   "question": "What software is used for encrypting all official data?",
+   "expected_source": "8-Policy for IT Strategy rev VII-TEIPL-IT.pdf",
+   "ground_truth": "Seclore Software",
+   "origin": "llm",
+   "chunk_id": "651dad40-2d64-5cf7-9ea3-82c112d8dc61"
+  },
+  {
+   "question": "What robots are listed on the GNM Parameter screen?",
+   "expected_source": "i-Tips Guide v3 .pdf",
+   "ground_truth": "L1 Robot, R1 Robot, L2 Robot, R2 Robot, L3 Robot, R3 Robot",
+   "origin": "llm",
+   "chunk_id": "34d87ecd-6c75-5ebe-8cae-010bb5b5e10b"
+  },
+  {
+   "question": "What is the maximum number of axes that can be operated at high speed?",
+   "expected_source": "HW0483739_3.pdf",
+   "ground_truth": "Only one axis",
+   "origin": "llm",
+   "chunk_id": "62f2b301-948a-5b63-b2e2-67d3f4a7a105"
+  },
+  {
+   "question": "Tell me the Qty 1 of the UHT157iHigh-voltage unit (see DRT7106).",
+   "expected_source": "7-PPH-707-SB-DRT7037-uk-K.pdf",
+   "ground_truth": "1",
+   "origin": "table",
+   "entity": "UHT157iHigh-voltage unit (see DRT7106)",
+   "attribute": "Qty 1"
+  },
+  {
+   "question": "K-factor Imp./l Imp. /Gal. for VHM 01-2?",
+   "expected_source": "vse_vhm_en_0517 (1).pdf",
+   "ground_truth": "approx. 87,000",
+   "origin": "table",
+   "entity": "VHM 01-2",
+   "attribute": "K-factor Imp./l Imp. /Gal."
+  },
+  {
+   "question": "Tell me the Maintenance level for spare part (*) of the O-ring (FEP-Viton).",
+   "expected_source": "7-PPH-707-SB-DRT7037-uk-K.pdf",
+   "ground_truth": "1-2",
+   "origin": "table",
+   "entity": "O-ring (FEP-Viton)",
+   "attribute": "Maintenance level for spare part (*)"
+  },
+  {
+   "question": "What is the Value of 2 nd Byte of SubNet Mask?",
+   "expected_source": "8-SAMES GNM 300 USB MODE ( 6449 ).pdf",
+   "ground_truth": "255",
+   "origin": "table",
+   "entity": "2 nd Byte of SubNet Mask",
+   "attribute": "Value"
+  },
+  {
+   "question": "What is the diameter of the orifice corresponding to the hose diameter?",
+   "expected_source": "7-PPH-707-SB-DRT7037-uk-K.pdf",
+   "ground_truth": "corresponding to the hose diameter",
+   "origin": "llm",
+   "chunk_id": "54ff7688-9ceb-55b3-9661-1e55abc3e73d"
+  },
+  {
+   "question": "What Qty does F6RPUK316 have?",
+   "expected_source": "15.1-SAMES MICROPHONE ( 6190 ) Rev01.PDF",
+   "ground_truth": "1",
+   "origin": "table",
+   "entity": "F6RPUK316",
+   "attribute": "Qty"
+  },
+  {
+   "question": "What Inches (mm) D does SFK100 SFK225 have?",
+   "expected_source": "cata.pdf",
+   "ground_truth": "Sub-feed 14-2/0",
+   "origin": "table",
+   "entity": "SFK100 SFK225",
+   "attribute": "Inches (mm) D"
+  },
+  {
+   "question": "What Value does UP12 have?",
+   "expected_source": "8-SAMES GNM 300 USB MODE ( 6449 ).pdf",
+   "ground_truth": "1.5",
+   "origin": "table",
+   "entity": "UP12",
+   "attribute": "Value"
+  },
+  {
+   "question": "What is the direction to turn the fastening screw?",
+   "expected_source": "7-PPH-707-SB-DRT7037-uk-K.pdf",
+   "ground_truth": "Clockwise",
+   "origin": "llm",
+   "chunk_id": "6a53abbc-b7bd-5a48-ad06-586e5395daa3"
+  },
+  {
+   "question": "What Double pick-ups with fibre optic output VDB ... does 9-30 V have?",
+   "expected_source": "vse_vhm_en_0517 (1).pdf",
+   "ground_truth": "Battery 3.6 V/16.5 Ah with integrated series resistor for Ex-applications",
+   "origin": "table",
+   "entity": "9-30 V",
+   "attribute": "Double pick-ups with fibre optic output VDB ..."
+  },
+  {
+   "question": "What Niveau does DRT6258 have?",
+   "expected_source": "7-PPH-707-SB-DRT7037-uk-K.pdf",
+   "ground_truth": "2",
+   "origin": "table",
+   "entity": "DRT6258",
+   "attribute": "Niveau"
+  },
+  {
+   "question": "What is the password for user nerolac_admin?",
+   "expected_source": "Production_Server_Setup_v2.pdf",
+   "ground_truth": "'dbnuke2025'",
+   "origin": "llm",
+   "chunk_id": "ff48f1e8-5840-5510-9bd4-b87c4ea46618"
+  },
+  {
+   "question": "What is the value assigned to listen_addresses in the postgresql.conf file?",
+   "expected_source": "Production_Server_Setup_v2.pdf",
+   "ground_truth": "'*'",
+   "origin": "llm",
+   "chunk_id": "6adc25c6-7def-5c27-b25f-7c47033670f0"
+  },
+  {
+   "question": "What is the Maintenance level for spare part (*) 3 of Microphone holder?",
+   "expected_source": "15.1-SAMES MICROPHONE ( 6190 ) Rev01.PDF",
+   "ground_truth": "3",
+   "origin": "table",
+   "entity": "Microphone holder",
+   "attribute": "Maintenance level for spare part (*) 3"
+  },
+  {
+   "question": "What Value does P21 have?",
+   "expected_source": "8-SAMES GNM 300 USB MODE ( 6449 ).pdf",
+   "ground_truth": "1",
+   "origin": "table",
+   "entity": "P21",
+   "attribute": "Value"
+  },
+  {
+   "question": "What key combination is required to switch languages when bilingual function is valid?",
+   "expected_source": "HW0483739_3.pdf",
+   "ground_truth": "[SHIFT] + [AREA]",
+   "origin": "llm",
+   "chunk_id": "50903f92-fa5f-59de-a720-23bfaf0336e2"
+  },
+  {
+   "question": "Tell me the Single pick-ups with not earthed 0 V-potential of the Available VS- connecting 1.",
+   "expected_source": "vse_vhm_en_0517 (1).pdf",
+   "ground_truth": "4-wire connection with U/I-limiting",
+   "origin": "table",
+   "entity": "Available VS- connecting 1",
+   "attribute": "Single pick-ups with not earthed 0 V-potential"
+  },
+  {
+   "question": "Tell me the P/N of the 4/6-Fitting assembly.",
+   "expected_source": "7-PPH-707-SB-DRT7037-uk-K.pdf",
+   "ground_truth": "910007386",
+   "origin": "table",
+   "entity": "4/6-Fitting assembly",
+   "attribute": "P/N"
+  },
+  {
+   "question": "What does a green indication on the Robot Monitor screen show?",
+   "expected_source": "i-Tips Manual.pdf",
+   "ground_truth": "The Running State",
+   "origin": "llm",
+   "chunk_id": "21dff932-f854-501b-ae81-ecd689f4bbd6"
+  },
+  {
+   "question": "Tell me the K-factor Imp./l Imp. /Gal. of the VHM 02-2.",
+   "expected_source": "vse_vhm_en_0517 (1).pdf",
+   "ground_truth": "approx. 16,655.936",
+   "origin": "table",
+   "entity": "VHM 02-2",
+   "attribute": "K-factor Imp./l Imp. /Gal."
+  },
+  {
+   "question": "Tell me the P/N of the Removal tool for EC 50 magnetic bell cup.",
+   "expected_source": "7-PPH-707-SB-DRT7037-uk-K.pdf",
+   "ground_truth": "900000803",
+   "origin": "table",
+   "entity": "Removal tool for EC 50 magnetic bell cup",
+   "attribute": "P/N"
+  },
+  {
+   "question": "Tell me the Qty of the 910028627-XXX.",
+   "expected_source": "15.1-SAMES MICROPHONE ( 6190 ) Rev01.PDF",
+   "ground_truth": "1",
+   "origin": "table",
+   "entity": "910028627-XXX",
+   "attribute": "Qty"
+  },
+  {
+   "question": "What Battery operation with energy saving circuit does 2 impulses/ measurement volume have?",
+   "expected_source": "vse_vhm_en_0517 (1).pdf",
+   "ground_truth": "2 years of operation without battery change",
+   "origin": "table",
+   "entity": "2 impulses/ measurement volume",
+   "attribute": "Battery operation with energy saving circuit"
+  },
+  {
+   "question": "What Mounting Trim does Copper Bus have?",
+   "expected_source": "cata.pdf",
+   "ground_truth": "4Weeks",
+   "origin": "table",
+   "entity": "Copper Bus",
+   "attribute": "Mounting Trim"
+  },
+  {
+   "question": "How many sections are there in the programming pendant overview?",
+   "expected_source": "HW0483739_3.pdf",
+   "ground_truth": "1.1, 2 =.. 1 - 3.",
+   "origin": "llm",
+   "chunk_id": "1b679048-3592-51a7-a976-42dc9b05fc50"
+  },
+  {
+   "question": "What is the Qty 1 of Quick-disconnect plate assembly PPH 707 (see § 7.5 page 73)?",
+   "expected_source": "7-PPH-707-SB-DRT7037-uk-K.pdf",
+   "ground_truth": "1",
+   "origin": "table",
+   "entity": "Quick-disconnect plate assembly PPH 707 (see § 7.5 page 73)",
+   "attribute": "Qty 1"
+  },
+  {
+   "question": "What is the reading range of the microphone sensor?",
+   "expected_source": "15.1-SAMES MICROPHONE ( 6190 ) Rev01.PDF",
+   "ground_truth": "From 3Hz to 1666 Hz for 0 - 100 krpm/min",
+   "origin": "llm",
+   "chunk_id": "8a7075dd-1364-5206-b013-fbd7529992e9"
+  },
+  {
+   "question": "What is the Value of AP25?",
+   "expected_source": "8-SAMES GNM 300 USB MODE ( 6449 ).pdf",
+   "ground_truth": "0",
+   "origin": "table",
+   "entity": "AP25",
+   "attribute": "Value"
+  },
+  {
+   "question": "What is the minimum version of Ubuntu required for deployment?",
+   "expected_source": "Production_Server_Setup_v2.pdf",
+   "ground_truth": "Ubuntu 20.04 LTS",
+   "origin": "llm",
+   "chunk_id": "3798fa0a-d8a5-5a03-91ea-bd8d8ff38cf4"
+  },
+  {
+   "question": "What may cause data corruption in the CF?",
+   "expected_source": "HW0483739_3.pdf",
+   "ground_truth": "Removing the CF or disconnecting the control power supply while writing data to the CF/reading data from the CF.",
+   "origin": "llm",
+   "chunk_id": "6aa9bafd-0f8d-5283-a490-ab9a744f4ba9"
+  },
+  {
+   "question": "How often should Epicor Users get their temporary files cleared?",
+   "expected_source": "8-Policy for IT Strategy rev VII-TEIPL-IT.pdf",
+   "ground_truth": "Every week by the IT team.",
+   "origin": "llm",
+   "chunk_id": "1f703d7d-45eb-5bb0-ad40-7a8a9e0813df"
+  },
+  {
+   "question": "What is the file path for the host-based authentication firewall access map?",
+   "expected_source": "Production_Server_Setup_v2.pdf",
+   "ground_truth": "/etc/postgresql/14/main/pg_hba.conf",
+   "origin": "llm",
+   "chunk_id": "a13b7017-c077-5652-9d33-0d8a9d7d6b1c"
+  },
+  {
+   "question": "Value for 4 nd Byte of SubNet Mask?",
+   "expected_source": "8-SAMES GNM 300 USB MODE ( 6449 ).pdf",
+   "ground_truth": "0",
+   "origin": "table",
+   "entity": "4 nd Byte of SubNet Mask",
+   "attribute": "Value"
+  },
+  {
+   "question": "What is the procedure for tightening a product fitting with P/N 910002950?",
+   "expected_source": "7-PPH-707-SB-DRT7037-uk-K.pdf",
+   "ground_truth": "Tighten the nut.",
+   "origin": "llm",
+   "chunk_id": "6dbe5933-344a-568f-8a06-170e066563bd"
+  },
+  {
+   "question": "What O-ring does AHM 03-.. CN/ have?",
+   "expected_source": "vse_vhm_en_0517 (1).pdf",
+   "ground_truth": "12.42 x 1.78",
+   "origin": "table",
+   "entity": "AHM 03-.. CN/",
+   "attribute": "O-ring"
+  },
+  {
+   "question": "What Qty does Square seal have?",
+   "expected_source": "7-PPH-707-SB-DRT7037-uk-K.pdf",
+   "ground_truth": "4",
+   "origin": "table",
+   "entity": "Square seal",
+   "attribute": "Qty"
+  },
+  {
+   "question": "What is the expected terminal response layout for newly attached unmounted storage arrays?",
+   "expected_source": "Disk Mount and DB Sync.pdf",
+   "ground_truth": "sdb 8:16 0 500G 0 disk, └─sdb1 8:17 0 500G 0 part",
+   "origin": "llm",
+   "chunk_id": "ea972312-b88e-5a51-8e15-873ea008f426"
+  },
+  {
+   "question": "What is the maximum length of a USB cable that can be used without causing communication loss?",
+   "expected_source": "8-SAMES GNM 300 USB MODE ( 6449 ).pdf",
+   "ground_truth": "3 m",
+   "origin": "llm",
+   "chunk_id": "69296197-b519-5f0b-8bba-b82795a552e3"
+  },
+  {
+   "question": "What type of transistor output does the barrier amplifier contain?",
+   "expected_source": "vse_vhm_en_0517 (1).pdf",
+   "ground_truth": "pulse-switching, short-circuit resistant",
+   "origin": "llm",
+   "chunk_id": "b836fccc-3f9d-5e00-b921-5a03149aae2e"
+  },
+  {
+   "question": "O-ring for AHM01-.. AN/.?",
+   "expected_source": "vse_vhm_en_0517 (1).pdf",
+   "ground_truth": "7.65 x 1.78",
+   "origin": "table",
+   "entity": "AHM01-.. AN/.",
+   "attribute": "O-ring"
+  },
+  {
+   "question": "What Double pick-ups in standard design Deviations from Ex-design does IP 54 have?",
+   "expected_source": "vse_vhm_en_0517 (1).pdf",
+   "ground_truth": "IP 54",
+   "origin": "table",
+   "entity": "IP 54",
+   "attribute": "Double pick-ups in standard design Deviations from Ex-design"
+  },
+  {
+   "question": "What is the purpose of Routine Inspections?",
+   "expected_source": "i-Tips Guide v3 .pdf",
+   "ground_truth": "Scheduled checks to identify potential issues before they impact operations.",
+   "origin": "llm",
+   "chunk_id": "24701328-9afb-5cc1-ad7e-24783601c0a4"
+  },
+  {
+   "question": "What process begins once the robot reaches the designated start point?",
+   "expected_source": "i-Tips Guide v3 .pdf",
+   "ground_truth": "the flushing process",
+   "origin": "llm",
+   "chunk_id": "2084093f-d62a-5f3c-b8e4-c1b0009947d9"
+  },
+  {
+   "question": "What is the interval at which In-Time and Out-Time are displayed?",
+   "expected_source": "i-Tips Guide v3 .pdf",
+   "ground_truth": "a specified interval (in seconds)",
+   "origin": "llm",
+   "chunk_id": "d433d044-aacb-5ea7-90d1-9fc9eb11e5d0"
+  },
+  {
+   "question": "What type of amplifier must be used with single pick-ups and double pick-ups in Ex-design?",
+   "expected_source": "vse_vhm_en_0517 (1).pdf",
+   "ground_truth": "The VSE barrier amplifier MK 13-P-Ex 0/24 V DC/K15.",
+   "origin": "llm",
+   "chunk_id": "1069737e-d403-530e-af1f-23bebd805f6d"
+  },
+  {
+   "question": "Tell me the Value of the 2 nd Byte of IP address.",
+   "expected_source": "8-SAMES GNM 300 USB MODE ( 6449 ).pdf",
+   "ground_truth": "168",
+   "origin": "table",
+   "entity": "2 nd Byte of IP address",
+   "attribute": "Value"
+  },
+  {
+   "question": "What color indication shows a high water level state?",
+   "expected_source": "i-Tips Manual.pdf",
+   "ground_truth": "Yellow",
+   "origin": "llm",
+   "chunk_id": "766302c7-926e-5db6-b28b-286eb0b58c16"
+  },
+  {
+   "question": "Niveau for Manuel d'utilisation Instruction manual?",
+   "expected_source": "7-PPH-707-SB-DRT7037-uk-K.pdf",
+   "ground_truth": "Level (4)",
+   "origin": "table",
+   "entity": "Manuel d'utilisation Instruction manual",
+   "attribute": "Niveau"
+  },
+  {
+   "question": "Tell me the Value of the 1rst Byte of SubNet Mask.",
+   "expected_source": "8-SAMES GNM 300 USB MODE ( 6449 ).pdf",
+   "ground_truth": "255",
+   "origin": "table",
+   "entity": "1rst Byte of SubNet Mask",
+   "attribute": "Value"
+  },
+  {
+   "question": "Viscosity > 10 mm 2 /s Viscosity 1-10 mm 2 /s for 1- 20.000 mm 2 /s?",
+   "expected_source": "vse_vhm_en_0517 (1).pdf",
+   "ground_truth": "1- 20.000 mm 2 /s",
+   "origin": "table",
+   "entity": "1- 20.000 mm 2 /s",
+   "attribute": "Viscosity > 10 mm 2 /s Viscosity 1-10 mm 2 /s"
+  },
+  {
+   "question": "What Value does DP25 have?",
+   "expected_source": "8-SAMES GNM 300 USB MODE ( 6449 ).pdf",
+   "ground_truth": "0",
+   "origin": "table",
+   "entity": "DP25",
+   "attribute": "Value"
+  },
+  {
+   "question": "What languages are the operating manual and its translation available in?",
+   "expected_source": "8-SAMES GNM 300 USB MODE ( 6449 ).pdf",
+   "ground_truth": "French and mandated English, German, Spanish, Italian, and Portuguese.",
+   "origin": "llm",
+   "chunk_id": "0c547d27-9844-5672-99e0-1cb956769736"
+  },
+  {
+   "question": "Tell me the 1 phase 3 wire 240V AC max. Dimensions - Inches W of the EQL32200D /L54708.",
+   "expected_source": "cata.pdf",
+   "ground_truth": "14 1/4 (362)",
+   "origin": "table",
+   "entity": "EQL32200D /L54708",
+   "attribute": "1 phase 3 wire 240V AC max. Dimensions - Inches W"
+  },
+  {
+   "question": "What is the Maintenance level for spare part (*) of F6RPUK316?",
+   "expected_source": "15.1-SAMES MICROPHONE ( 6190 ) Rev01.PDF",
+   "ground_truth": "1",
+   "origin": "table",
+   "entity": "F6RPUK316",
+   "attribute": "Maintenance level for spare part (*)"
+  },
+  {
+   "question": "What is the name of the company that prohibits employees from uploading confidential information through Generative AI tools?",
+   "expected_source": "8-Policy for IT Strategy rev VII-TEIPL-IT.pdf",
+   "ground_truth": "Taikisha Engineering India Pvt. Ltd.",
+   "origin": "llm",
+   "chunk_id": "8b93972e-5b42-5486-ba15-8f06fc45cdd0"
+  },
+  {
+   "question": "What Main Amps does EQL8100D have?",
+   "expected_source": "cata.pdf",
+   "ground_truth": "100",
+   "origin": "table",
+   "entity": "EQL8100D",
+   "attribute": "Main Amps"
+  },
+  {
+   "question": "Dimensions - H 34 for EQ424225?",
+   "expected_source": "cata.pdf",
+   "ground_truth": "34 (864)",
+   "origin": "table",
+   "entity": "EQ424225",
+   "attribute": "Dimensions - H 34"
+  },
+  {
+   "question": "What is the Unit of sale 1 of Microphone holder?",
+   "expected_source": "15.1-SAMES MICROPHONE ( 6190 ) Rev01.PDF",
+   "ground_truth": "1",
+   "origin": "table",
+   "entity": "Microphone holder",
+   "attribute": "Unit of sale 1"
+  },
+  {
+   "question": "What is the Double pick-ups in standard design Deviations from Ex-design of 10 mA max. (for supply voltage >16 V DC)?",
+   "expected_source": "vse_vhm_en_0517 (1).pdf",
+   "ground_truth": "10 mA max. (for supply voltage >16 V DC)",
+   "origin": "table",
+   "entity": "10 mA max. (for supply voltage >16 V DC)",
+   "attribute": "Double pick-ups in standard design Deviations from Ex-design"
+  },
+  {
+   "question": "Tell me the Unit of sale of the Rear support PPH707withoutcoil.",
+   "expected_source": "7-PPH-707-SB-DRT7037-uk-K.pdf",
+   "ground_truth": "1",
+   "origin": "table",
+   "entity": "Rear support PPH707withoutcoil",
+   "attribute": "Unit of sale"
+  },
+  {
+   "question": "What level of risk does the IT Department assess when receiving a question or notification of a breach?",
+   "expected_source": "8-Policy for IT Strategy rev VII-TEIPL-IT.pdf",
+   "ground_truth": "The level of risk associated therewith.",
+   "origin": "llm",
+   "chunk_id": "9e854ae5-0c69-53c9-ab01-2c3b8eeea9f1"
+  },
+  {
+   "question": "What module issues the time counter for the high voltage time of use histogram?",
+   "expected_source": "8-SAMES GNM 300 USB MODE ( 6449 ).pdf",
+   "ground_truth": "The GNM 300 module",
+   "origin": "llm",
+   "chunk_id": "c09c50d9-3a58-5267-8cd8-b6a3bb8f7352"
+  },
+  {
+   "question": "What Viscosity > 10 mm 2 /s Viscosity 1-10 mm 2 /s does -20 ... +120°C have?",
+   "expected_source": "vse_vhm_en_0517 (1).pdf",
+   "ground_truth": "-4 ... +248°F",
+   "origin": "table",
+   "entity": "-20 ... +120°C",
+   "attribute": "Viscosity > 10 mm 2 /s Viscosity 1-10 mm 2 /s"
+  },
+  {
+   "question": "Value for UP19?",
+   "expected_source": "8-SAMES GNM 300 USB MODE ( 6449 ).pdf",
+   "ground_truth": "60",
+   "origin": "table",
+   "entity": "UP19",
+   "attribute": "Value"
+  },
+  {
+   "question": "Tell me the Qty of the Solvent pipette.",
+   "expected_source": "7-PPH-707-SB-DRT7037-uk-K.pdf",
+   "ground_truth": "1",
+   "origin": "table",
+   "entity": "Solvent pipette",
+   "attribute": "Qty"
+  },
+  {
+   "question": "What happens after a factory data return?",
+   "expected_source": "8-SAMES GNM 300 USB MODE ( 6449 ).pdf",
+   "ground_truth": "A power up restart is needed on the GNM 300 module.",
+   "origin": "llm",
+   "chunk_id": "093fb822-1698-57be-8b2a-34c01418459b"
+  },
+  {
+   "question": "What year was the catalogue last revised?",
+   "expected_source": "vse_vhm_en_0517 (1).pdf",
+   "ground_truth": "05/2017",
+   "origin": "llm",
+   "chunk_id": "5b8f85e0-eb57-5bba-a2ac-a279dc905973"
+  },
+  {
+   "question": "What Qty 1 does PG11 brass stuffing box nut have?",
+   "expected_source": "15.1-SAMES MICROPHONE ( 6190 ) Rev01.PDF",
+   "ground_truth": "1",
+   "origin": "table",
+   "entity": "PG11 brass stuffing box nut",
+   "attribute": "Qty 1"
+  },
+  {
+   "question": "What is the phone number of YASKAWA ELECTRIC (China) Co., Ltd.?",
+   "expected_source": "HW0483739_3.pdf",
+   "ground_truth": "+86-21-5385-2200",
+   "origin": "llm",
+   "chunk_id": "51f0b15c-239a-5a69-8037-2325eb670a86"
+  },
+  {
+   "question": "What size of attachments should be avoided when sending emails?",
+   "expected_source": "8-Policy for IT Strategy rev VII-TEIPL-IT.pdf",
+   "ground_truth": "Attachments more than 10 MB",
+   "origin": "llm",
+   "chunk_id": "f8862bcd-1887-5064-84b3-8b512cf8f544"
+  },
+  {
+   "question": "What tool is used to remove existing partitions?",
+   "expected_source": "Disk_Cloning_Activity_Report_(Ubuntu).pdf",
+   "ground_truth": "GParted",
+   "origin": "llm",
+   "chunk_id": "f4ab2154-2159-58f6-9dc6-1f1efebb4a3a"
+  },
+  {
+   "question": "What is the block size used in the disk cloning procedure?",
+   "expected_source": "Disk_Cloning_Activity_Report_(Ubuntu).pdf",
+   "ground_truth": "bs=64K",
+   "origin": "llm",
+   "chunk_id": "e9aa43f6-be8b-55d7-9eac-e2308ccd9c70"
+  },
+  {
+   "question": "Tell me the Value of the IP11.",
+   "expected_source": "8-SAMES GNM 300 USB MODE ( 6449 ).pdf",
+   "ground_truth": "1.5",
+   "origin": "table",
+   "entity": "IP11",
+   "attribute": "Value"
+  },
+  {
+   "question": "What P/N 851488 does Microphone sensor cable 20m have?",
+   "expected_source": "15.1-SAMES MICROPHONE ( 6190 ) Rev01.PDF",
+   "ground_truth": "910008941",
+   "origin": "table",
+   "entity": "Microphone sensor cable 20m",
+   "attribute": "P/N 851488"
+  },
+  {
+   "question": "What type of alerts are used in the Alarm System?",
+   "expected_source": "i-Tips-New Features-V2.pdf",
+   "ground_truth": "Visual alerts and toast messages",
+   "origin": "llm",
+   "chunk_id": "9a19a843-60c0-5971-8369-56916e6e52da"
+  },
+  {
+   "question": "What are the five possible coordinate systems that can be used?",
+   "expected_source": "HW0483739_3.pdf",
+   "ground_truth": "joint, rectangular, cylinder, tool and user",
+   "origin": "llm",
+   "chunk_id": "3b461e88-5973-530c-955f-18bd6cfea712"
+  },
+  {
+   "question": "What types of dipswitches are refreshed in real time?",
+   "expected_source": "8-SAMES GNM 300 USB MODE ( 6449 ).pdf",
+   "ground_truth": "Only Local / Remote or Boot mode switches",
+   "origin": "llm",
+   "chunk_id": "aaebbb0e-cfeb-5e45-b170-5146a7177fd5"
+  },
+  {
+   "question": "Unit of sale 1 for Low voltage connection (see DRT7038)?",
+   "expected_source": "7-PPH-707-SB-DRT7037-uk-K.pdf",
+   "ground_truth": "1",
+   "origin": "table",
+   "entity": "Low voltage connection (see DRT7038)",
+   "attribute": "Unit of sale 1"
+  },
+  {
+   "question": "Value for P13?",
+   "expected_source": "8-SAMES GNM 300 USB MODE ( 6449 ).pdf",
+   "ground_truth": "20",
+   "origin": "table",
+   "entity": "P13",
+   "attribute": "Value"
+  },
+  {
+   "question": "What type of information is shown on the 1.10 Production Count screen?",
+   "expected_source": "i-Tips Manual.pdf",
+   "ground_truth": "The production count of each model.",
+   "origin": "llm",
+   "chunk_id": "976ed203-24f5-5283-bd26-e511888af611"
+  },
+  {
+   "question": "What is the directory path for creating an internal migration module structure?",
+   "expected_source": "Production_Server_Setup_v2.pdf",
+   "ground_truth": "tips/apps/plc_drivers/migrations",
+   "origin": "llm",
+   "chunk_id": "ad587da6-ef55-53d0-b672-1e9241938034"
+  },
+  {
+   "question": "What happens if the taught speed exceeds the maximum teaching speed?",
+   "expected_source": "HW0483739_3.pdf",
+   "ground_truth": "The operation proceeds at the maximum teaching speed.",
+   "origin": "llm",
+   "chunk_id": "827bf023-5e01-5278-ab6c-59bd5faf2323"
+  },
+  {
+   "question": "What languages are SAMES KREMLIN SAS operating manuals available in?",
+   "expected_source": "15.1-SAMES MICROPHONE ( 6190 ) Rev01.PDF",
+   "ground_truth": "French, English, German, Spanish, Italian, and Portuguese.",
+   "origin": "llm",
+   "chunk_id": "8f11b592-5285-5a93-a3bf-f04eb6f598fb"
+  },
+  {
+   "question": "Tell me the Delivery of the SEQ.",
+   "expected_source": "cata.pdf",
+   "ground_truth": "2 weeks",
+   "origin": "table",
+   "entity": "SEQ",
+   "attribute": "Delivery"
+  },
+  {
+   "question": "Tell me the Lug Data of the SEQ32100SM SEQ32125SM.",
+   "expected_source": "cata.pdf",
+   "ground_truth": "4-2/0",
+   "origin": "table",
+   "entity": "SEQ32100SM SEQ32125SM",
+   "attribute": "Lug Data"
+  },
+  {
+   "question": "Door Catalogue Number DKEQ2430 for Copper Bus?",
+   "expected_source": "cata.pdf",
+   "ground_truth": "4Weeks",
+   "origin": "table",
+   "entity": "Copper Bus",
+   "attribute": "Door Catalogue Number DKEQ2430"
+  },
+  {
+   "question": "What is the reference number for the operating instructions for electrical systems?",
+   "expected_source": "15.1-SAMES MICROPHONE ( 6190 ) Rev01.PDF",
+   "ground_truth": "RT Nr 6364",
+   "origin": "llm",
+   "chunk_id": "3893378d-9d2b-5715-b969-19c71602a9fd"
+  },
+  {
+   "question": "Value for 3 nd Byte of SubNet Mask?",
+   "expected_source": "8-SAMES GNM 300 USB MODE ( 6449 ).pdf",
+   "ground_truth": "255",
+   "origin": "table",
+   "entity": "3 nd Byte of SubNet Mask",
+   "attribute": "Value"
+  },
+  {
+   "question": "What should be done with drawings in this manual that show protective covers or shields removed?",
+   "expected_source": "HW0483739_3.pdf",
+   "ground_truth": "Be sure all covers and shields are replaced before operating this product.",
+   "origin": "llm",
+   "chunk_id": "30785b74-6b3c-5f5b-88d1-bce7516289d7"
+  },
+  {
+   "question": "What Fibre optic receiver vum ... does 2 impulses (signal doubling) have?",
+   "expected_source": "vse_vhm_en_0517 (1).pdf",
+   "ground_truth": "2 impulses (signal doubling)",
+   "origin": "table",
+   "entity": "2 impulses (signal doubling)",
+   "attribute": "Fibre optic receiver vum ..."
+  },
+  {
+   "question": "What is the name of the section where Model PDF Settings can be configured?",
+   "expected_source": "i-Tips-New Features-V2.pdf",
+   "ground_truth": "Name Setting",
+   "origin": "llm",
+   "chunk_id": "2484bda1-d854-58f3-8d54-0cab143befd9"
+  },
+  {
+   "question": "What type of spare parts should be used for repairs?",
+   "expected_source": "15.1-SAMES MICROPHONE ( 6190 ) Rev01.PDF",
+   "ground_truth": "SAMES KREMLIN spare parts",
+   "origin": "llm",
+   "chunk_id": "0b3e2250-6a8c-585f-bdc6-3d7cc1d0f8c3"
+  },
+  {
+   "question": "What is the Double pick-ups with not earthed 0 V-potential of Available VS- connecting 1?",
+   "expected_source": "vse_vhm_en_0517 (1).pdf",
+   "ground_truth": "2-wire connection with U/I-limiting",
+   "origin": "table",
+   "entity": "Available VS- connecting 1",
+   "attribute": "Double pick-ups with not earthed 0 V-potential"
+  },
+  {
+   "question": "What is the Factory Mod. of EQ412100?",
+   "expected_source": "cata.pdf",
+   "ground_truth": "/L54706",
+   "origin": "table",
+   "entity": "EQ412100",
+   "attribute": "Factory Mod."
+  },
+  {
+   "question": "What is required before using the GNM 300 USB interface?",
+   "expected_source": "8-SAMES GNM 300 USB MODE ( 6449 ).pdf",
+   "ground_truth": "All operators must have read and understood the manual and all installation and operating instructions.",
+   "origin": "llm",
+   "chunk_id": "0d52c500-5a73-52bb-9ab9-4a6ec4a627a2"
+  },
+  {
+   "question": "What is the URL of the authorized secure central source server environment?",
+   "expected_source": "Production_Server_Setup_v2.pdf",
+   "ground_truth": "https://dev.azure.com/TaikishaIndia/IoT_Nexcel/_git/i-tips-dashboard-backend",
+   "origin": "llm",
+   "chunk_id": "93877d4d-48db-563a-9c4b-ab359bb38bed"
+  },
+  {
+   "question": "What tool is used to loosen the cover when removing the elbow?",
+   "expected_source": "7-PPH-707-SB-DRT7037-uk-K.pdf",
+   "ground_truth": "Tool P/N 900004492",
+   "origin": "llm",
+   "chunk_id": "19224ed1-03cc-5ff0-9f50-c3429e6444b4"
+  },
+  {
+   "question": "What is the maximum voltage value shown on the HV reading graph?",
+   "expected_source": "8-SAMES GNM 300 USB MODE ( 6449 ).pdf",
+   "ground_truth": "10 kV",
+   "origin": "llm",
+   "chunk_id": "9dd9e2e1-17a3-5870-bd5f-7a70f8c17743"
+  },
+  {
+   "question": "What is the tightening torque for the three fastening screws?",
+   "expected_source": "7-PPH-707-SB-DRT7037-uk-K.pdf",
+   "ground_truth": "2.2 Nm",
+   "origin": "llm",
+   "chunk_id": "b507453f-e875-5ed2-9faf-2e02da069652"
+  },
+  {
+   "question": "Tell me the Item of the 3CTS male plug (not supplied).",
+   "expected_source": "15.1-SAMES MICROPHONE ( 6190 ) Rev01.PDF",
+   "ground_truth": "5",
+   "origin": "table",
+   "entity": "3CTS male plug (not supplied)",
+   "attribute": "Item"
+  },
+  {
+   "question": "What is the temperature range for storing spare parts to guarantee optimal assembly?",
+   "expected_source": "7-PPH-707-SB-DRT7037-uk-K.pdf",
+   "ground_truth": "A temperature close to their temperature of use.",
+   "origin": "llm",
+   "chunk_id": "f3b03832-0a4e-52c1-a445-d192bd16c1da"
+  },
+  {
+   "question": "What are the names of the robots mentioned?",
+   "expected_source": "i-Tips Manual.pdf",
+   "ground_truth": "L 1, R 1, L 2, R 2",
+   "origin": "llm",
+   "chunk_id": "7b41ff89-bdc8-5628-aea7-3aee13e90f2c"
+  },
+  {
+   "question": "What is the Description of F6RPUK316?",
+   "expected_source": "15.1-SAMES MICROPHONE ( 6190 ) Rev01.PDF",
+   "ground_truth": "Nylon fittingØ 4 x 6 - 1/8 \" BSP",
+   "origin": "table",
+   "entity": "F6RPUK316",
+   "attribute": "Description"
+  },
+  {
+   "question": "How often should antivirus software scan systems?",
+   "expected_source": "8-Policy for IT Strategy rev VII-TEIPL-IT.pdf",
+   "ground_truth": "daily",
+   "origin": "llm",
+   "chunk_id": "bd32f92d-dfb1-58fd-b4ba-da1bc20e21c8"
+  },
+  {
+   "question": "What is the Hubs (sold seperately) Conduit size (') of SEQ24100SMCR?",
+   "expected_source": "cata.pdf",
+   "ground_truth": "ECHS075 ECHS100 ECHS125 ECHS150 ECHS200 ECHS250",
+   "origin": "table",
+   "entity": "SEQ24100SMCR",
+   "attribute": "Hubs (sold seperately) Conduit size (')"
+  },
+  {
+   "question": "What is the 1 phase 3 wire 240V AC max. Dimensions - Inches W of SNC3048L1200 /L54708?",
+   "expected_source": "cata.pdf",
+   "ground_truth": "14 1/4",
+   "origin": "table",
+   "entity": "SNC3048L1200 /L54708",
+   "attribute": "1 phase 3 wire 240V AC max. Dimensions - Inches W"
+  },
+  {
+   "question": "What is the maximum time a valve can be opened?",
+   "expected_source": "i-Tips Manual.pdf",
+   "ground_truth": "20 Sec.",
+   "origin": "llm",
+   "chunk_id": "a46147b7-5b92-515f-88b6-d0a5a5dc0026"
+  },
+  {
+   "question": "What are the capacitance values for the EEx ia llC configuration?",
+   "expected_source": "vse_vhm_en_0517 (1).pdf",
+   "ground_truth": "1.1 / 0.75 / 0.65 μF",
+   "origin": "llm",
+   "chunk_id": "3c5bb7ab-456f-51f8-b003-bbf4140d82cb"
+  },
+  {
+   "question": "What happens to the high voltage when switching from a previous mode to USB control mode?",
+   "expected_source": "8-SAMES GNM 300 USB MODE ( 6449 ).pdf",
+   "ground_truth": "The high voltage decreases to 0 kV.",
+   "origin": "llm",
+   "chunk_id": "db260e3c-26d2-5685-9bbd-259bbd38ccb0"
+  },
+  {
+   "question": "What are the recommended lengths of the coils?",
+   "expected_source": "7-PPH-707-SB-DRT7037-uk-K.pdf",
+   "ground_truth": "the two coils must be wound exactly as shown in the illustrations, strictly observe the coil lengths",
+   "origin": "llm",
+   "chunk_id": "973e120c-0240-5915-b8e4-a12495c91852"
+  }
+ ]
+}

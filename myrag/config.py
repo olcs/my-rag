@@ -50,6 +50,12 @@ EMBED_FALLBACK = os.getenv("MYRAG_EMBED_FALLBACK", "BAAI/bge-large-en-v1.5")
 EMBED_DIM = _int("MYRAG_EMBED_DIM", 1024)
 RERANK_MODEL = os.getenv("MYRAG_RERANK_MODEL", "BAAI/bge-reranker-v2-m3")
 LLM_MODEL = os.getenv("MYRAG_LLM", "llama3.2:3b")
+# LLM context window (num_ctx). 8192 is a safe default for small GPUs; the A4000
+# docker-compose config bumps this to 16384 — with TOP_K=5 chunks x CHUNK_MAX_TOKENS=1024
+# (~5k tokens) plus system prompt/persona/history, 16384 leaves comfortable headroom
+# for growth (higher TOP_K, longer chunks) while the KV cache (~2.1GB at fp16 for an 8B
+# model) still fits well within VRAM alongside the embedder+reranker (~4.5GB).
+LLM_CTX = _int("MYRAG_LLM_CTX", 8192)
 CHUNK_MAX_TOKENS = _int("MYRAG_CHUNK_MAX_TOKENS", 1024)
 
 # ── Devices / performance ───────────────────────────────────────────────────────────

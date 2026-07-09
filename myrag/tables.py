@@ -47,21 +47,88 @@ def _cell(grid, r, c) -> str:
     return (x.get("text", "") if isinstance(x, dict) else str(x)).strip()
 
 
+def _clean_entity(s: str) -> str:
+    """Strip footnote markers glued onto catalogue numbers by extraction:
+    'EQL8100D*' → 'EQL8100D', 'EQL12125Dc' → 'EQL12125D' (trailing lowercase after an
+    uppercase/digit code is a superscript footnote, not part of the number)."""
+    s = s.strip()
+    core = s.split()[0] if s else s
+    cleaned = core.rstrip("*")
+    if (len(cleaned) >= 5 and any(ch.isdigit() for ch in cleaned)
+            and cleaned[-1].islower() and cleaned[:-1] == cleaned[:-1].upper()):
+        cleaned = cleaned[:-1]
+    return (cleaned + s[len(core):]).strip() if cleaned else s
+
+
+def _is_banner(row, ncols) -> bool:
+    """A spanning title row ('Dual Listed/cULus...' repeated across every column)."""
+    vals = [v for v in row if v]
+    return len(vals) >= max(2, int(0.7 * ncols)) and len(set(vals)) == 1
+
+
+_ENTITY_HDR = re.compile(r"catalog(ue)?\s*(number|no)|part\s*(number|no)|model|type\b", re.I)
+
+
+def _entity_col(col_hdr: list[str], rows: list[list[str]]) -> int:
+    """Pick the column holding the row's identity. Prefer a 'Catalogue Number'-style
+    header; otherwise the column whose values look most like unique id codes
+    (letters+digits). Falls back to column 0 (the classic spec-table layout)."""
+    for c, h in enumerate(col_hdr):
+        if h and _ENTITY_HDR.search(h):
+            return c
+    best, best_score = 0, -1.0
+    for c in range(len(col_hdr)):
+        vals = [r[c] for r in rows if c < len(r) and r[c]]
+        if not vals:
+            continue
+        idlike = sum(1 for v in vals
+                     if any(ch.isdigit() for ch in v) and any(ch.isalpha() for ch in v))
+        score = idlike / len(vals) + 0.5 * (len(set(vals)) / len(vals))
+        if score > best_score:
+            best, best_score = c, score
+    return best
+
+
 def _iter_rows(grid):
-    """Yield (row_idx, col_idx, row_header, col_header, value) for each data cell."""
+    """Yield (row_idx, col_idx, row_header, col_header, value) for each data cell.
+
+    Handles real catalog layouts: leading banner rows, multi-row headers (with the
+    spanning text repeated into merged cells), and the entity living in ANY column
+    (e.g. 'Catalogue Number' in column 1), not just column 0."""
     if not grid or len(grid) < 2:
         return
     ncols = max(len(r) for r in grid)
-    # Header = row 0, plus row 1 when its first cell is empty (a two-level column header).
-    hdr_rows = 2 if _cell(grid, 1, 0) == "" else 1
-    col_hdr = [" ".join(p for p in (_cell(grid, h, c) for h in range(hdr_rows)) if p).strip()
+    cells = [[_cell(grid, r, c) for c in range(ncols)] for r in range(len(grid))]
+
+    top = 0
+    while top < len(cells) - 1 and _is_banner(cells[top], ncols):
+        top += 1
+
+    # Two header rows when row1 col0 is empty (classic two-level) OR when several
+    # columns repeat the same text in both rows (merged spanning headers).
+    two = False
+    if top + 1 < len(cells):
+        shared = sum(1 for c in range(ncols)
+                     if cells[top][c] and cells[top][c] == cells[top + 1][c])
+        two = (cells[top + 1][0] == "") or (shared >= 2)
+    hdr_rows = range(top, top + (2 if two else 1))
+    # de-dup repeated spanning text: 'Catalogue Number Catalogue Number' → once
+    col_hdr = [" ".join(dict.fromkeys(p for p in (cells[h][c] for h in hdr_rows) if p)).strip()
                for c in range(ncols)]
-    for r in range(hdr_rows, len(grid)):
-        row_header = _cell(grid, r, 0)
-        if not row_header or _is_junk(row_header):   # blank / TOC dot-leader row → skip
+
+    data = cells[top + (2 if two else 1):]
+    ent = _entity_col(col_hdr, data)
+    for i, row in enumerate(data):
+        if _is_banner(row, ncols):                    # section banner mid-table → skip
             continue
-        for c in range(1, ncols):
-            v = _cell(grid, r, c)
+        row_header = _clean_entity(row[ent])
+        if not row_header or _is_junk(row_header):    # blank / TOC dot-leader row → skip
+            continue
+        r = top + (2 if two else 1) + i
+        for c in range(ncols):
+            if c == ent:
+                continue
+            v = row[c]
             if v and not _is_junk(v):
                 yield (r, c, row_header, col_hdr[c] or f"col{c}", v)
 
@@ -139,8 +206,11 @@ def lookup(entity: str | None = None, attribute: str | None = None,
 # the question's tokens against that vocabulary — deterministic, instant, zero hallucination.
 
 _STOP = {"the", "of", "for", "a", "an", "is", "are", "what", "whats", "s", "in", "on",
-         "to", "and", "value", "values", "give", "me", "show", "tell", "please", "how",
+         "to", "and", "give", "me", "show", "tell", "please", "how",
          "much", "many", "at", "its", "it", "with", "does", "do", "which", "get"}
+# NOTE: "value" is deliberately NOT a stopword — parameter tables (GNM 300 P21/P22…)
+# have a column literally named "Value"; the entity+attribute dual requirement is
+# already the guard against prose questions triggering.
 
 
 def _toks(s: str) -> list[str]:
@@ -184,10 +254,18 @@ def table_answer(query: str, db_path: str = TABLES_DB) -> dict | None:
     best_entity, best_key = None, None
     for rh in _distinct(conn, "row_header"):
         sig = [t for t in _toks(rh) if t not in _STOP]
-        if sig and set(sig).issubset(qtoks):
+        if not sig:
+            continue
+        all_present = set(sig).issubset(qtoks)
+        # A catalogue-number row may carry extra glued tokens ('EQL12125D /L5470');
+        # one unambiguous id token (digits, ≥5 chars) in the question is enough —
+        # such tokens never occur in prose by accident.
+        id_hit = any(t in qtoks and len(t) >= 5 and any(ch.isdigit() for ch in t)
+                     for t in sig)
+        if all_present or id_hit:
             exact = _squash(rh) in qsquash
             has_id = any(ch.isdigit() for t in sig for ch in t)
-            key = (exact, has_id, len(sig), sum(len(t) for t in sig))
+            key = (exact, has_id, all_present, len(sig), sum(len(t) for t in sig))
             if best_key is None or key > best_key:
                 best_entity, best_key = rh, key
     if not best_entity:
@@ -201,16 +279,41 @@ def table_answer(query: str, db_path: str = TABLES_DB) -> dict | None:
         "SELECT doc, col_header, value FROM table_cells WHERE row_header = ?",
         (best_entity,)).fetchall()
     conn.close()
-    scored = [(len({t for t in _toks(c["col_header"]) if t not in _STOP} & qtoks), c)
-              for c in cols]
+
+    def _attr_score(col_header: str) -> int:
+        ov = len({t for t in _toks(col_header) if t not in _STOP} & qtoks)
+        # 'P/N' tokenizes to nothing (single letters) — match it squashed ('pn' in the
+        # squashed question) so short symbol headers are still addressable.
+        sq = _squash(col_header)
+        if ov == 0 and len(sq) >= 2 and sq in qsquash:
+            ov = 2
+        return ov
+
+    scored = [(_attr_score(c["col_header"]), c) for c in cols]
     best_ov = max((s for s, _ in scored), default=0)
     if best_ov < 1:
-        return None
-    cells = [dict(c) for s, c in scored if s == best_ov]
+        # No column named — but if the matched entity is a specific coded row (has a
+        # digit) with only a handful of columns, answer with the WHOLE row rather than
+        # sending an exact-value question to the LLM (which may pull a lookalike number).
+        distinct_cols = list(dict.fromkeys(c["col_header"] for c in cols))
+        if best_key and best_key[1] and len(distinct_cols) <= 4:
+            cells = [dict(c) for c in cols]
+        else:
+            return None
+    else:
+        cells = [dict(c) for s, c in scored if s == best_ov]
 
     doc = cells[0]["doc"]
-    attr = cells[0]["col_header"]
-    vals = " / ".join(dict.fromkeys(c["value"] for c in cells))   # de-dup, keep order
-    text = f"**{attr}** of **{best_entity}**: {vals}"
+    # One line per column — values must stay paired with THEIR OWN header, otherwise a
+    # two-column answer (Imp./l vs Imp./Gal.) reads as the wrong number for the wrong unit.
+    by_col: dict[str, list[str]] = {}
+    for c in cells:
+        vs = by_col.setdefault(c["col_header"], [])
+        if c["value"] not in vs:
+            vs.append(c["value"])
+    attr = ", ".join(by_col)
+    lines = [f"- **{col}**: {' / '.join(vs)}" for col, vs in by_col.items()]
+    text = f"**{best_entity}**:\n" + "\n".join(lines)
+    vals = " | ".join(f"{col} = {' / '.join(vs)}" for col, vs in by_col.items())
     return {"entity": best_entity, "attribute": attr, "cells": cells,
             "value": vals, "doc": doc, "text": text}

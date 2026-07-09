@@ -43,6 +43,11 @@ _BOILER = re.compile(
     re.I,
 )
 
+# Extraction-QA: PDF text layers sometimes split a word INSIDE a shell command
+# ("conv=noerro r,sync") — served verbatim, that's a broken command in a terminal.
+# Flag key=value tokens broken by a space so a human reviews the chunk after ingest.
+_SUSPECT_CMD = re.compile(r"\S+=\S*[a-z] [a-z]\S*,\S+")
+
 
 def _lines(text: str) -> list[str]:
     return [ln for ln in text.splitlines() if ln.strip()]
@@ -156,4 +161,11 @@ def refine(chunks: list[dict], source: str, count_tokens) -> list[dict]:
     merged = merge(chunks, source, count_tokens)
     for c in merged:
         c["metadata"]["embed"] = c["metadata"].get("section_type") == "content"
+        suspects = _SUSPECT_CMD.findall(c["text"])
+        if suspects:
+            c["metadata"]["qa_suspect_cmd"] = suspects
+            import logging
+            logging.getLogger("myrag.smart_chunk").warning(
+                f"{source} chunk {c['metadata'].get('chunk_index')}: "
+                f"possibly broken command token(s) from PDF extraction: {suspects} — review!")
     return merged
